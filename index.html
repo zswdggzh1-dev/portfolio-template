@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="个人介绍、工作经历与数字产品作品集">
+  <title>Portfolio | Personal Website</title>
+  <style>
+    :root {
+      --bg:#f7f7f5;
+      --ink:#171717;
+      --muted:#737373;
+      --line:#e5e5e3;
+      --surface:rgba(255,255,255,.72);
+      --soft:#efefed;
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;background:var(--bg);color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,
+      "SF Pro Display","PingFang SC","Microsoft YaHei",
+      sans-serif;line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    a:focus-visible,button:focus-visible{
+      outline:3px solid #777;outline-offset:4px;
+    }
+    .container{max-width:1100px;margin:auto;padding:0 28px}
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(247,247,245,.83);
+      backdrop-filter:blur(22px);
+      -webkit-backdrop-filter:blur(22px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      min-height:72px;display:flex;align-items:center;
+      justify-content:space-between;gap:20px;
+    }
+    .logo{font-size:17px;font-weight:750;letter-spacing:-.7px}
+    .nav-right{display:flex;align-items:center;gap:28px}
+    .nav-links{display:flex;gap:24px;font-size:13px;color:#555}
+    .nav-links a:hover{color:#000}
+    .language{
+      border:1px solid #ddd;background:white;
+      padding:7px 13px;border-radius:50px;font-size:12px;
+    }
+    .hero{
+      padding:125px 0 110px;border-bottom:1px solid var(--line);
+    }
+    .eyebrow{
+      font-size:12px;font-weight:650;letter-spacing:2px;
+      color:var(--muted);text-transform:uppercase;
+    }
+    h1{
+      font-size:clamp(43px,7.5vw,91px);
+      line-height:1.15;letter-spacing:-3.5px;
+      font-weight:690;margin:28px 0;
+    }
+    .hero p{
+      color:#666;font-size:clamp(16px,2vw,19px);
+      max-width:680px;line-height:1.95;
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:35px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 23px;border-radius:100px;
+      border:1px solid #d8d8d6;font-size:13px;
+      transition:transform .2s,background .2s;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:#181818;color:#fff;border-color:#181818}
+    .btn.secondary{background:#fff}
+    section{padding:95px 0;border-bottom:1px solid var(--line);
+      scroll-margin-top:75px}
+    .section-heading{margin-bottom:38px}
+    .section-heading h2{
+      font-size:clamp(29px,4vw,42px);
+      letter-spacing:-1.5px;margin:6px 0;
+    }
+    .section-heading p{color:var(--muted);font-size:14px}
+    .about-grid{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:55px;
+    }
+    .about-text{font-size:16px;line-height:2;color:#444}
+    .info-list{display:grid;gap:22px}
+    .info-item{
+      border-bottom:1px solid var(--line);padding-bottom:16px;
+    }
+    .info-label{font-size:12px;color:var(--muted);margin-bottom:5px}
+    .info-value{font-size:14px;font-weight:550}
+    .projects{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:20px;
+    }
+    .project{
+      display:flex;flex-direction:column;min-height:430px;
+      border:1px solid #e7e7e5;background:var(--surface);
+      border-radius:var(--radius);overflow:hidden;
+      transition:transform .25s,box-shadow .25s;
+    }
+    .project:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 40px rgba(0,0,0,.045);
+    }
+    .project-visual{
+      background:linear-gradient(145deg,#f0f0ee,#e4e4e1);
+      height:190px;display:flex;align-items:center;
+      justify-content:center;position:relative;overflow:hidden;
+    }
+    .project-visual::after{
+      content:"";position:absolute;width:210px;height:210px;
+      border:1px solid rgba(255,255,255,.8);
+      border-radius:38px;transform:rotate(-22deg);
+    }
+    .visual-number{
+      font-size:90px;font-weight:700;letter-spacing:-8px;
+      color:rgba(45,45,45,.14);
+    }
+    .project-body{padding:26px;display:flex;flex-direction:column;flex:1}
+    .project-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .project-type{font-size:11px;color:var(--muted)}
+    .status{
+      font-size:11px;border:1px solid #dededb;
+      padding:3px 10px;border-radius:30px;background:#f5f5f3;
+    }
+    .project h3{font-size:21px;letter-spacing:-.5px;margin:17px 0 10px}
+    .project p{color:#777;font-size:13px;line-height:1.85;margin:0}
+    .project-links{
+      display:flex;gap:18px;flex-wrap:wrap;
+      margin-top:auto;padding-top:26px;
+    }
+    .project-links a{font-size:12px;font-weight:650}
+    .project-links a:hover{text-decoration:underline}
+    .project-meta{
+      margin-top:20px;padding-top:15px;border-top:1px solid var(--line);
+      font-size:12px;color:#777;
+    }
+    .timeline{max-width:790px}
+    .timeline-item{
+      display:grid;grid-template-columns:145px 1fr;
+      gap:24px;padding:26px 0;border-bottom:1px solid var(--line);
+    }
+    .timeline-label{color:#888;font-size:12px;padding-top:5px}
+    .timeline h3{font-size:17px;margin:0 0 5px}
+    .timeline p{color:#666;font-size:13px;margin:0;line-height:1.9}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{
+      border:1px solid #e2e2df;border-radius:30px;
+      padding:10px 17px;background:#fff;font-size:13px;
+    }
+    .contact{
+      text-align:center;max-width:680px;margin:auto;
+    }
+    .contact h2{font-size:clamp(30px,5vw,52px);letter-spacing:-1.8px}
+    .contact p{color:#777}
+    footer{padding:34px 0;color:#888;font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px}
+    @media(max-width:740px){
+      .container{padding:0 20px}
+      .nav{min-height:62px}
+      .nav-links{display:none}
+      .hero{padding:90px 0 82px}
+      h1{letter-spacing:-2px}
+      section{padding:70px 0}
+      .about-grid,.projects{grid-template-columns:1fr}
+      .about-grid{gap:25px}
+      .project{min-height:0}
+      .timeline-item{grid-template-columns:1fr;gap:6px}
+      .footer-inner{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home" aria-label="Portfolio home">PORTFOLIO.</a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about" data-i18n="navAbout">关于</a>
+        <a href="#work" data-i18n="navWork">项目</a>
+        <a href="#experience" data-i18n="navExperience">经历</a>
+        <a href="#contact" data-i18n="navContact">联系</a>
+      </nav>
+      <button class="language" id="langButton"
+        type="button" aria-label="Switch language">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="hero" id="home">
+      <div class="eyebrow" data-i18n="heroLabel">
+        INFORMATION · BUSINESS · DIGITAL
+      </div>
+      <h1 data-i18n="heroTitle">
+        连接业务、信息<br>与数字产品。
+      </h1>
+      <p data-i18n="heroDescription"></p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#work" data-i18n="viewWork">
+          查看作品
+        </a>
+        <a class="btn secondary" href="#about" data-i18n="moreAbout">
+          了解更多
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">01 / ABOUT</div>
+        <h2 data-i18n="aboutTitle">关于我</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text" data-i18n="aboutText"></div>
+        <div class="info-list" id="profileFacts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">02 / SELECTED WORK</div>
+        <h2 data-i18n="workTitle">项目作品</h2>
+        <p data-i18n="workSubtitle"></p>
+      </div>
+      <div class="projects" id="projectList"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">03 / EXPERIENCE</div>
+        <h2 data-i18n="experienceTitle">经历与背景</h2>
+      </div>
+      <div class="timeline" id="experienceList"></div>
+    </div>
+  </section>
+
+  <section id="skills-section">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">04 / CAPABILITIES</div>
+        <h2 data-i18n="skillsTitle">技能与能力</h2>
+      </div>
+      <div class="skills" id="skillsList"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact">
+      <div class="eyebrow">05 / CONTACT</div>
+      <h2 data-i18n="contactTitle">保持联系</h2>
+      <p data-i18n="contactDescription"></p>
+      <div class="hero-actions" id="contactLinks"
+        style="justify-content:center"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> Portfolio</span>
+    <span data-i18n="footerText">个人介绍与作品集</span>
+  </div>
+</footer>
+
+<script>
+/*
+  ============================================================================
+  通用个人作品集模板 —— 内容配置区
+  ----------------------------------------------------------------------------
+  这是一个人人可用的模板，不含任何真实个人信息。
+  使用前请把下面五处占位内容替换成你自己的资料：
+    profile    个人简介卡片与联系方式
+    projects   项目作品
+    experiences 教育与工作经历
+    skills     技能标签
+    translations 中英文案（含 heroDescription / aboutText）
+  未确认的链接请保持空字符串 ""，页面不会生成任何链接。
+  ============================================================================
+*/
+
+const profile = {
+  publicName: {
+    zh: "个人作品集",
+    en: "Personal Portfolio"
+  },
+  // 公开联系方式需本人确认后再添加，例如：
+  // { label: "GitHub", url: "https://github.com/..." }
+  contacts: [],
+  facts: [
+    {
+      label: {zh:"专业背景",en:"Academic Background"},
+      value: {
+        zh:"在这里填写你的专业与学历",
+        en:"Your major and degree"
+      }
+    },
+    {
+      label: {zh:"职业方向",en:"Career Interests"},
+      value: {
+        zh:"在这里填写你的目标岗位或方向",
+        en:"Your target roles or interests"
+      }
+    },
+    {
+      label: {zh:"能力侧重",en:"Core Strengths"},
+      value: {
+        zh:"在这里填写你的核心优势",
+        en:"Your core strengths"
+      }
+    }
+  ]
+};
+
+// status: completed / developing / planned
+// links: 仅填写真实且已经验证能够访问的地址；留空则不显示链接。
+// 以下为示例占位内容，请替换成你自己的项目。
+const projects = [
+  {
+    id:"project-1",
+    number:"01",
+    type:{zh:"项目类型 · 技术栈",en:"Category · Tech Stack"},
+    title:{
+      zh:"项目名称一",
+      en:"Project Name One"
+    },
+    description:{
+      zh:"一句话介绍项目背景、目标与你采用的方案。",
+      en:"One sentence on the context, goal and your approach."
+    },
+    problem:{
+      zh:"说明这个项目解决了什么问题、为谁解决。",
+      en:"What problem does it solve, and for whom?"
+    },
+    role:{
+      zh:"说明你负责的具体工作与贡献。",
+      en:"What were you specifically responsible for?"
+    },
+    status:"developing",
+    demoUrl:"",
+    codeUrl:""
+  },
+  {
+    id:"project-2",
+    number:"02",
+    type:{zh:"项目类型 · 技术栈",en:"Category · Tech Stack"},
+    title:{
+      zh:"项目名称二",
+      en:"Project Name Two"
+    },
+    description:{
+      zh:"一句话介绍项目背景、目标与你采用的方案。",
+      en:"One sentence on the context, goal and your approach."
+    },
+    problem:{
+      zh:"说明这个项目解决了什么问题、为谁解决。",
+      en:"What problem does it solve, and for whom?"
+    },
+    role:{
+      zh:"说明你负责的具体工作与贡献。",
+      en:"What were you specifically responsible for?"
+    },
+    status:"planned",
+    demoUrl:"",
+    codeUrl:""
+  },
+  {
+    id:"project-3",
+    number:"03",
+    type:{zh:"项目类型 · 技术栈",en:"Category · Tech Stack"},
+    title:{
+      zh:"项目名称三",
+      en:"Project Name Three"
+    },
+    description:{
+      zh:"一句话介绍项目背景、目标与你采用的方案。",
+      en:"One sentence on the context, goal and your approach."
+    },
+    problem:{
+      zh:"说明这个项目解决了什么问题、为谁解决。",
+      en:"What problem does it solve, and for whom?"
+    },
+    role:{
+      zh:"说明你负责的具体工作与贡献。",
+      en:"What were you specifically responsible for?"
+    },
+    status:"completed",
+    demoUrl:"",
+    codeUrl:""
+  }
+];
+
+// 以下为示例占位内容，请替换成你自己的经历。
+const experiences = [
+  {
+    category:{zh:"教育背景",en:"Education"},
+    title:{
+      zh:"专业名称 · 学位",
+      en:"Major · Degree"
+    },
+    description:{
+      zh:"填写学校、就读时间与相关课程或成果。",
+      en:"Add your school, dates and relevant coursework or achievements."
+    }
+  },
+  {
+    category:{zh:"工作经历",en:"Work Experience"},
+    title:{
+      zh:"公司或组织名称 · 职位",
+      en:"Company or Organisation · Role"
+    },
+    description:{
+      zh:"填写任职时间与主要职责。",
+      en:"Add your dates and key responsibilities."
+    }
+  },
+  {
+    category:{zh:"项目经历",en:"Project Experience"},
+    title:{
+      zh:"项目名称 · 你的角色",
+      en:"Project Name · Your Role"
+    },
+    description:{
+      zh:"填写项目内容与你的具体贡献。",
+      en:"Describe the project and your specific contribution."
+    }
+  },
+  {
+    category:{zh:"其他经历",en:"Additional Experience"},
+    title:{
+      zh:"经历名称 · 角色",
+      en:"Experience Name · Role"
+    },
+    description:{
+      zh:"填写可展示的相关经历与收获。",
+      en:"Add other relevant experience and what you learned."
+    }
+  }
+];
+
+// 以下为示例占位内容，请替换成你自己的技能。可自由增删条目。
+const skills = [
+  {zh:"技能一",en:"Skill One"},
+  {zh:"技能二",en:"Skill Two"},
+  {zh:"技能三",en:"Skill Three"},
+  {zh:"技能四",en:"Skill Four"},
+  {zh:"技能五",en:"Skill Five"},
+  {zh:"技能六",en:"Skill Six"},
+  {zh:"技能七",en:"Skill Seven"},
+  {zh:"技能八",en:"Skill Eight"},
+  {zh:"技能九",en:"Skill Nine"}
+];
+
+const translations = {
+  zh:{
+    navAbout:"关于",navWork:"项目",navExperience:"经历",
+    navContact:"联系",
+    heroLabel:"INFORMATION · BUSINESS · DIGITAL",
+    heroTitle:"连接业务、信息<br>与数字产品。",
+    heroDescription:"在这里用 2-3 句话介绍你的专业背景、核心能力与正在寻找的机会。",
+    viewWork:"查看作品",moreAbout:"了解更多",
+    aboutTitle:"关于我",
+    aboutText:"在这里介绍你的专业背景、实习或项目经历。<br><br>说明你关注的方向，以及你希望在下一阶段积累什么经验。",
+    workTitle:"项目作品",
+    workSubtitle:"按真实进展展示项目。开发中和计划中的项目不代表已经完成。",
+    experienceTitle:"经历与背景",skillsTitle:"技能与能力",
+    contactTitle:"保持联系",
+    contactDescription:"公开联系方式尚未配置。经本人确认后，将在这里提供正式的联系入口。",
+    footerText:"个人介绍与作品集",
+    completed:"已完成",developing:"开发中",planned:"计划中",
+    problem:"解决的问题",role:"负责内容",
+    demo:"在线演示 ↗",code:"查看代码 ↗"
+  },
+  en:{
+    navAbout:"About",navWork:"Projects",navExperience:"Experience",
+    navContact:"Contact",
+    heroLabel:"INFORMATION · BUSINESS · DIGITAL",
+    heroTitle:"Connecting business,<br>information & digital products.",
+    heroDescription:"A short introduction to your background, core strengths and the opportunities you are looking for.",
+    viewWork:"Explore Projects",moreAbout:"About Me",
+    aboutTitle:"About Me",
+    aboutText:"Introduce your academic background, internships and project experience here.<br><br>Share what you are interested in and what you hope to learn next.",
+    workTitle:"Selected Projects",
+    workSubtitle:"Project statuses reflect current verified progress. In-development and planned projects are not presented as completed work.",
+    experienceTitle:"Experience & Background",
+    skillsTitle:"Skills & Capabilities",
+    contactTitle:"Get in Touch",
+    contactDescription:"Public contact details have not yet been configured. Verified contact channels will appear here after approval.",
+    footerText:"Personal Website & Portfolio",
+    completed:"Completed",developing:"In Development",planned:"Planned",
+    problem:"Problem",role:"Role / Scope",
+    demo:"Live Demo ↗",code:"Source Code ↗"
+  }
+};
+
+const allowedStatuses = ["completed","developing","planned"];
+let language = "zh";
+
+try {
+  language = localStorage.getItem("portfolio-language") === "en" ? "en" : "zh";
+} catch (_) {
+  language = "zh";
+}
+
+const pick = value => {
+  if (typeof value === "string") return value;
+  return value?.[language] ?? "";
+};
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[character]);
+}
+
+function safeUrl(value) {
+  if (!value) return "";
+  try {
+    const parsed = new URL(value);
+    return ["https:","http:"].includes(parsed.protocol)
+      ? parsed.href : "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function render() {
+  const t = translations[language];
+  document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+  document.title = pick(profile.publicName) + " | Portfolio";
+  document.getElementById("langButton").textContent =
+    language === "zh" ? "EN" : "中文";
+  document.getElementById("langButton").setAttribute(
+    "aria-label",
+    language === "zh" ? "切换到英文" : "Switch to Chinese"
+  );
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (Object.hasOwn(t,key)) {
+      // Translation strings are maintained locally, not user input.
+      el.innerHTML = t[key];
+    }
+  });
+
+  document.getElementById("profileFacts").innerHTML =
+    profile.facts.map(f => `
+      <div class="info-item">
+        <div class="info-label">${escapeHTML(pick(f.label))}</div>
+        <div class="info-value">${escapeHTML(pick(f.value))}</div>
+      </div>
+    `).join("");
+
+  document.getElementById("projectList").innerHTML =
+    projects.map(project => {
+      const status = allowedStatuses.includes(project.status)
+        ? project.status : "planned";
+      const demo = safeUrl(project.demoUrl);
+      const code = safeUrl(project.codeUrl);
+
+      const links = [
+        demo ? `<a href="${escapeHTML(demo)}" target="_blank"
+          rel="noopener noreferrer">${t.demo}</a>` : "",
+        code ? `<a href="${escapeHTML(code)}" target="_blank"
+          rel="noopener noreferrer">${t.code}</a>` : ""
+      ].filter(Boolean).join("");
+
+      return `
+        <article class="project">
+          <div class="project-visual" aria-hidden="true">
+            <span class="visual-number">
+              ${escapeHTML(project.number)}
+            </span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-type">${escapeHTML(pick(project.type))}</span>
+              <span class="status">${t[status]}</span>
+            </div>
+            <h3>${escapeHTML(pick(project.title))}</h3>
+            <p>${escapeHTML(pick(project.description))}</p>
+            <div class="project-meta">
+              <strong>${t.problem}：</strong>
+              ${escapeHTML(pick(project.problem))}
+              <div style="margin-top:9px">
+                <strong>${t.role}：</strong>
+                ${escapeHTML(pick(project.role))}
+              </div>
+            </div>
+            ${links ? `<div class="project-links">${links}</div>` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+  document.getElementById("experienceList").innerHTML =
+    experiences.map(item => `
+      <div class="timeline-item">
+        <div class="timeline-label">${escapeHTML(pick(item.category))}</div>
+        <div>
+          <h3>${escapeHTML(pick(item.title))}</h3>
+          <p>${escapeHTML(pick(item.description))}</p>
+        </div>
+      </div>
+    `).join("");
+
+  document.getElementById("skillsList").innerHTML =
+    skills.map(skill =>
+      `<span class="skill">${escapeHTML(pick(skill))}</span>`
+    ).join("");
+
+  document.getElementById("contactLinks").innerHTML =
+    profile.contacts
+      .filter(contact => safeUrl(contact.url))
+      .map(contact => `
+        <a class="btn secondary"
+          href="${escapeHTML(safeUrl(contact.url))}"
+          target="_blank" rel="noopener noreferrer">
+          ${escapeHTML(contact.label)} ↗
+        </a>
+      `).join("");
+}
+
+document.getElementById("langButton").addEventListener("click", () => {
+  language = language === "zh" ? "en" : "zh";
+  try {
+    localStorage.setItem("portfolio-language",language);
+  } catch (_) {}
+  render();
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+render();
+</script>
+<noscript>
+  <div style="padding:30px;text-align:center">
+    本网站需要启用 JavaScript 才能显示项目内容。
+    This site requires JavaScript.
+  </div>
+</noscript>
+</body>
+</html>
